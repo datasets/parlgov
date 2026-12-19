@@ -1,0 +1,536 @@
+{
+  "name": "parlgov",
+  "title": "Parties, elections and cabinets in democracies (ParlGov)",
+  "description": "Election results, parties and governments in 37 European and OECD democracies, from 1900 to 2023. The two biggest parties won about two-thirds of the vote in the 1950s; in the 2020s they won about half.",
+  "keywords": [
+    "parlgov",
+    "election results by party",
+    "party systems",
+    "coalition governments",
+    "european elections data",
+    "party fragmentation"
+  ],
+  "licenses": [
+    {
+      "name": "CC0-1.0",
+      "title": "Creative Commons Zero 1.0 (public domain dedication), as given on the Harvard Dataverse record. Please cite Döring, Manow, ParlGov 2024.",
+      "path": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Döring, Holger and Philip Manow. 2024. Parliaments and governments database (ParlGov), stable release 2024, Harvard Dataverse, doi:10.7910/DVN/2VZ5ZC",
+      "path": "https://doi.org/10.7910/DVN/2VZ5ZC"
+    },
+    {
+      "title": "ParlGov website",
+      "path": "https://www.parlgov.org/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-19"
+  },
+  "status": "enriched",
+  "resources": [
+    {
+      "path": "data/two-party-share.csv",
+      "name": "two-party-share",
+      "title": "Combined vote share of the two biggest parties in each parliamentary election",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "election_id"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country name."
+          },
+          {
+            "name": "election_date",
+            "type": "date",
+            "description": "Election date."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Election year."
+          },
+          {
+            "name": "election_id",
+            "type": "integer",
+            "description": "ParlGov election id."
+          },
+          {
+            "name": "largest_party_share",
+            "type": "number",
+            "description": "Vote share of the largest party, percent.",
+            "unit": "percent"
+          },
+          {
+            "name": "top_two_share",
+            "type": "number",
+            "description": "Combined vote share of the two largest parties, percent.",
+            "unit": "percent"
+          },
+          {
+            "name": "parties_listed",
+            "type": "integer",
+            "description": "Parties with a vote share in ParlGov for that election (grouped small parties excluded)."
+          }
+        ]
+      }
+    },
+    {
+      "path": "data/elections.csv",
+      "name": "elections",
+      "title": "Party results in parliamentary and European Parliament elections",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_name_short",
+            "type": "string",
+            "description": "Three-letter country code (ParlGov)."
+          },
+          {
+            "name": "country_name",
+            "type": "string",
+            "description": "Country name."
+          },
+          {
+            "name": "election_type",
+            "type": "string",
+            "description": "parliament (national lower house) or ep (European Parliament)."
+          },
+          {
+            "name": "election_date",
+            "type": "date",
+            "description": "Election date."
+          },
+          {
+            "name": "vote_share",
+            "type": "number",
+            "description": "Vote share of the party, percent."
+          },
+          {
+            "name": "seats",
+            "type": "integer",
+            "description": "Seats won by the party."
+          },
+          {
+            "name": "seats_total",
+            "type": "integer",
+            "description": "Total seats in parliament after the election."
+          },
+          {
+            "name": "party_name_short",
+            "type": "string",
+            "description": "Party abbreviation. 'none', 'no-seat', 'one-seat' and 'etc' are ParlGov rows grouping independents or small parties."
+          },
+          {
+            "name": "party_name",
+            "type": "string",
+            "description": "Party name in its own language."
+          },
+          {
+            "name": "party_name_english",
+            "type": "string",
+            "description": "Party name in English."
+          },
+          {
+            "name": "left_right",
+            "type": "number",
+            "description": "Party position on a 0 (left) to 10 (right) scale, ParlGov's mean of expert surveys. Missing values are imputed from the party-family mean (1 decimal)."
+          },
+          {
+            "name": "country_id",
+            "type": "integer",
+            "description": "ParlGov country id."
+          },
+          {
+            "name": "election_id",
+            "type": "integer",
+            "description": "ParlGov election id."
+          },
+          {
+            "name": "previous_parliament_election_id",
+            "type": "integer",
+            "description": "Id of the previous parliamentary election."
+          },
+          {
+            "name": "previous_cabinet_id",
+            "type": "integer",
+            "description": "Id of the previous cabinet."
+          },
+          {
+            "name": "party_id",
+            "type": "integer",
+            "description": "ParlGov party id."
+          }
+        ],
+        "primaryKey": [
+          "election_id",
+          "party_id"
+        ]
+      }
+    },
+    {
+      "path": "data/cabinets.csv",
+      "name": "cabinets",
+      "title": "Cabinets and parliamentary parties",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "country_name_short",
+            "type": "string",
+            "description": "Three-letter country code (ParlGov)."
+          },
+          {
+            "name": "country_name",
+            "type": "string",
+            "description": "Country name."
+          },
+          {
+            "name": "election_date",
+            "type": "date",
+            "description": "Election date."
+          },
+          {
+            "name": "start_date",
+            "type": "date",
+            "description": "Date the cabinet took office."
+          },
+          {
+            "name": "cabinet_name",
+            "type": "string",
+            "description": "Cabinet name, usually after the prime minister."
+          },
+          {
+            "name": "caretaker",
+            "type": "integer",
+            "description": "1 if a caretaker cabinet."
+          },
+          {
+            "name": "cabinet_party",
+            "type": "integer",
+            "description": "1 if the party was in the cabinet, 0 if not (all parliamentary parties are listed)."
+          },
+          {
+            "name": "prime_minister",
+            "type": "integer",
+            "description": "1 if the party held the prime minister."
+          },
+          {
+            "name": "seats",
+            "type": "integer",
+            "description": "Seats the party held when the cabinet formed (ParlGov's calculation from the latest election or parliament composition plus later changes)."
+          },
+          {
+            "name": "election_seats_total",
+            "type": "integer",
+            "description": "Total seats in parliament."
+          },
+          {
+            "name": "party_name_short",
+            "type": "string",
+            "description": "Party abbreviation. 'none', 'no-seat', 'one-seat' and 'etc' are ParlGov rows grouping independents or small parties."
+          },
+          {
+            "name": "party_name",
+            "type": "string",
+            "description": "Party name in its own language."
+          },
+          {
+            "name": "party_name_english",
+            "type": "string",
+            "description": "Party name in English."
+          },
+          {
+            "name": "left_right",
+            "type": "number",
+            "description": "Party position on a 0 (left) to 10 (right) scale, ParlGov's mean of expert surveys. Missing values are imputed from the party-family mean (1 decimal)."
+          },
+          {
+            "name": "country_id",
+            "type": "integer",
+            "description": "ParlGov country id."
+          },
+          {
+            "name": "election_id",
+            "type": "integer",
+            "description": "ParlGov election id."
+          },
+          {
+            "name": "cabinet_id",
+            "type": "integer",
+            "description": "ParlGov cabinet id."
+          },
+          {
+            "name": "previous_cabinet_id",
+            "type": "integer",
+            "description": "Id of the previous cabinet."
+          },
+          {
+            "name": "party_id",
+            "type": "integer",
+            "description": "ParlGov party id."
+          }
+        ],
+        "primaryKey": [
+          "cabinet_id",
+          "party_id",
+          "seats"
+        ]
+      }
+    },
+    {
+      "path": "data/parties.csv",
+      "name": "parties",
+      "title": "Parties, party families and positions",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "party_id"
+        ],
+        "fields": [
+          {
+            "name": "country_name_short",
+            "type": "string",
+            "description": "Three-letter country code (ParlGov)."
+          },
+          {
+            "name": "country_name",
+            "type": "string",
+            "description": "Country name."
+          },
+          {
+            "name": "party_name_short",
+            "type": "string",
+            "description": "Party abbreviation. 'none', 'no-seat', 'one-seat' and 'etc' are ParlGov rows grouping independents or small parties."
+          },
+          {
+            "name": "party_name_english",
+            "type": "string",
+            "description": "Party name in English."
+          },
+          {
+            "name": "party_name",
+            "type": "string",
+            "description": "Party name in its own language."
+          },
+          {
+            "name": "party_name_ascii",
+            "type": "string",
+            "description": "Party name in ASCII."
+          },
+          {
+            "name": "family_name_short",
+            "type": "string",
+            "description": "Party family abbreviation."
+          },
+          {
+            "name": "family_name",
+            "type": "string",
+            "description": "Party family (e.g. Social democracy, Conservative, Green/Ecologist)."
+          },
+          {
+            "name": "left_right",
+            "type": "number",
+            "description": "Party position on a 0 (left) to 10 (right) scale, ParlGov's mean of expert surveys. Missing values are imputed from the party-family mean (1 decimal)."
+          },
+          {
+            "name": "state_market",
+            "type": "number",
+            "description": "Economic left-right position, 0-10."
+          },
+          {
+            "name": "liberty_authority",
+            "type": "number",
+            "description": "Cultural liberal-authoritarian position, 0-10."
+          },
+          {
+            "name": "eu_anti_pro",
+            "type": "number",
+            "description": "Position on European integration, 0 (anti) to 10 (pro)."
+          },
+          {
+            "name": "cmp",
+            "type": "integer",
+            "description": "Manifesto Project party id."
+          },
+          {
+            "name": "euprofiler",
+            "type": "integer",
+            "description": "EU Profiler party id."
+          },
+          {
+            "name": "ees",
+            "type": "integer",
+            "description": "European Election Study party id."
+          },
+          {
+            "name": "castles_mair",
+            "type": "number",
+            "description": "Castles/Mair 1984 left-right score."
+          },
+          {
+            "name": "huber_inglehart",
+            "type": "number",
+            "description": "Huber/Inglehart 1995 left-right score."
+          },
+          {
+            "name": "ray",
+            "type": "number",
+            "description": "Ray 1999 EU position score."
+          },
+          {
+            "name": "benoit_laver",
+            "type": "number",
+            "description": "Benoit/Laver 2006 left-right score."
+          },
+          {
+            "name": "chess",
+            "type": "integer",
+            "description": "Chapel Hill Expert Survey party id."
+          },
+          {
+            "name": "country_id",
+            "type": "integer",
+            "description": "ParlGov country id."
+          },
+          {
+            "name": "party_id",
+            "type": "integer",
+            "description": "ParlGov party id."
+          },
+          {
+            "name": "family_id",
+            "type": "integer",
+            "description": "ParlGov party family id."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "two-party-share",
+      "title": "The two biggest parties won two-thirds of the vote in the 1950s and about half in the 2020s",
+      "description": "Combined vote share of the two largest parties in each parliamentary election in ParlGov's 37 democracies, 1945-2023, with a moving average of 41 elections (black line). The countries covered change over time.",
+      "resources": [
+        "two-party-share"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "toNumber(datum.top_two_share)",
+            "as": "s"
+          },
+          {
+            "calculate": "toDate(datum.election_date)",
+            "as": "d"
+          },
+          {
+            "filter": "year(datum.d) >= 1945"
+          },
+          {
+            "window": [
+              {
+                "op": "mean",
+                "field": "s",
+                "as": "avg"
+              }
+            ],
+            "frame": [
+              -20,
+              20
+            ],
+            "sort": [
+              {
+                "field": "d"
+              }
+            ]
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "circle",
+              "size": 12,
+              "opacity": 0.5,
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "title": null,
+                "axis": {
+                  "format": "%Y"
+                }
+              },
+              "y": {
+                "field": "s",
+                "type": "quantitative",
+                "title": "Vote share of the two biggest parties (%)",
+                "scale": {
+                  "domain": [
+                    0,
+                    100
+                  ]
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "country"
+                },
+                {
+                  "field": "election_date",
+                  "title": "Election"
+                },
+                {
+                  "field": "s",
+                  "title": "Top two (%)",
+                  "type": "quantitative",
+                  "format": ".0f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal"
+              },
+              "y": {
+                "field": "avg",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
