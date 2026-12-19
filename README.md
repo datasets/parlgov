@@ -1,4 +1,4 @@
-Election results, parties and governments in 37 European and OECD democracies, from 1900 to 2023. The two biggest parties won about two-thirds of the vote in the 1950s; in the 2020s they won about half. From the ParlGov database by Holger Döring and Philip Manow.
+The two biggest parties won about two-thirds of the vote in the democracies' elections of the 1950s; in the 2020s they won about half. Election results, parties and governments in 37 European and OECD democracies, from 1900 to 2023, from ParlGov. From the ParlGov database by Holger Döring and Philip Manow.
 
 This is a frozen snapshot of the 2024 stable release (data to June 2023), retrieved on 19 December 2026 (see Upkeep).
 
